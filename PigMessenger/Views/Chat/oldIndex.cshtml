@@ -1,0 +1,69 @@
+﻿@model string
+@{
+    ViewData["Title"] = "Home Page";
+}
+<style>
+    body {
+        margin: 0px;
+        padding: 0px;
+    }
+
+    .msg {
+        top: 0;
+        bottom: 30px;
+        border: 1px solid green;
+        margin-bottom: auto;
+        display: block;
+        overflow: auto;
+        width: 50%;
+        height: 200px;
+        white-space: nowrap;
+    }
+</style>
+<div class="msg">
+    <div id="msgs"></div>
+</div>
+
+<div>
+    <input type="text" id="MessageField" placeholder="type message and press enter" />
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            var user_name = '@Model';
+
+            var protocol = location.protocol === "https:" ? "wss:" : "ws:";
+            var wsUri = protocol + "//" + window.location.host;
+            var socket = new WebSocket(wsUri);
+            socket.onopen = e => {
+                console.log("socket opened", e);
+            };
+
+            socket.onclose = function (e) {
+                console.log("socket closed", e);
+            };
+
+            socket.onmessage = function (e) {
+                console.log(e);
+                $('#msgs').append(e.data + '<br />');
+            };
+
+            socket.onerror = function (e) {
+                console.error(e.data);
+            };
+
+            $('#MessageField').keypress(function (e) {
+                if (e.which != 13) {
+                    return;
+                }
+
+                e.preventDefault();
+
+                var message = user_name + ": " + $('#MessageField').val();
+                socket.send(message);
+                $('#MessageField').val('');
+            });
+        });
+    </script>
+}

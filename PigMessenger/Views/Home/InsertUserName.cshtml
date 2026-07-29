@@ -1,0 +1,22 @@
+﻿
+
+<body>
+    <div id="app-content">
+        <form id="login" action="/login" method="post">
+            <input type="text" placeholder="Insert user name" id="user_name" name="user_name" required onkeypress="if(event.key==='Enter') event.preventDefault()" />
+            <br />
+            <input type="password" placeholder="Insert password" id="password" name="password" required onkeypress="if(event.key==='Enter') event.preventDefault()" />
+            <br />
+            <input type="submit" value="Enter" />
+            <br />
+
+        </form>
+        <a href="#" id="CreateNewUser">Register New</a>
+        <!--button class="btn btn-primary" id="CreateNewUser">Register New</button-->
+    </div>
+   
+    @section Scripts {
+        <script src="@Url.Content("~/Content/login.js")"></script>
+    }
+</body>
+

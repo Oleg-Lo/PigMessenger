@@ -1,0 +1,113 @@
+﻿
+
+
+<head>
+    <title>pChat &mdash; Private Chatroom</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/app.css")">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-inverse">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">PigChat - @ViewBag.currentUser.name </a>
+            </div>
+            <ul class="nav navbar-nav navbar-right">
+                <li><a href="#" id="logOutLink">Log Out</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- / Navigation Bar -->
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <aside class="main">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="panel panel-default users__bar">
+                                <div class="panel-heading users__heading">
+                                    Contacts (@ViewBag.allUsers.Count)
+                                </div>
+                                <div class="__no__chat__">
+                                    <p>Select a contact to chat with</p>
+                                </div>
+                                <div class="panel-body users__body">
+                                    <ul id="contacts" class="list-group">
+
+                                        @foreach (var user in @ViewBag.allUsers)
+                                        {
+                                            <a class="user__item contact-@user.id" href="#" data-contact-id="@user.id" data-contact-name="@user.name">
+                                            <li>
+                                                <div class="avatar">
+                                                    <img src="@Url.Content("~/Content/no_avatar.png")">
+                                                </div>
+                                                <span>@user.name</span>
+                                                <div class="status-bar"></div>
+                                                <span class="message-count"></span>
+                                            </li>
+                                            </a>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+
+            </div>
+            <div class="col-xs-12 col-md-9 chat__body">
+                <div class="row">
+                    <div class="col-xs-112">
+                        <ul class="list-group chat__main">
+                        </ul>
+                    </div>
+                    <div class="chat__type__body">
+                        <div class="chat__type">
+                            <div id="msg_box"
+                                 contenteditable="true"
+                                 placeholder="Type your message and paste images..."
+                                 style="width: 300px; height: 150px; border: 1px solid #ccc; overflow-y: auto; padding: 5px; resize: vertical;">
+                            </div>
+                            <!--textarea id="msg_box" placeholder="Type your message" style="resize: none;"></textarea-->
+                            <!--input type="text" id="msg_box" placeholder="type message and press enter" /-->
+                            <!-- Элемент для отображения превью картинки -->
+                            <div id="imagePreviewContainer" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px;">
+                                <!-- Здесь будут отображаться превью выбранных картинок -->
+                            </div>
+                            
+                            <!-- Кнопка для открытия панели смайликов -->
+                            <button id="emojiPickerBtn" class="btn btn-secondary">😊</button>
+                            <!-- Кнопка для выбора картинки -->
+                            <button id="addImageBtn" class="btn btn-secondary">🖼️</button>
+                            <!-- Скрытый input для выбора файла -->
+                            <input type="file" id="imageFileInput" accept="image/*" style="display: none;">
+
+                            <button class="btn btn-primary" id="sendMessage">Send</button>
+                            <!-- Панель для смайликов (скрыта по умолчанию) -->
+                            <div id="emojiPanel" class="emoji-panel">
+                                <!-- Сюда будут добавлены смайлики -->
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="chat__typing">
+                        <span id="typerDisplay"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+
+
+    @section Scripts {
+        <script>
+            window.currentUserId = '@ViewBag.currentUser.id';
+            window.currentUserName = '@ViewBag.currentUser.name';
+        </script>
+        <script src="@Url.Content("~/Content/chat.js")"></script>
+    }
+</body>
+
